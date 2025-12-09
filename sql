@@ -1,0 +1,29 @@
+CREATE TABLE users (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    username TEXT(64) NOT NULL,
+    password TEXT(64) NOT NULL
+);
+
+CREATE TABLE roles (
+    user_id INTEGER,
+    rola TEXT NOT NULL,
+    CONSTRAINT roles_users_FK FOREIGN KEY (user_id)
+        REFERENCES users(id) ON DELETE CASCADE ON UPDATE CASCADE
+);
+
+CREATE TABLE sessions (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    uuid TEXT NOT NULL,
+    user_id INTEGER NOT NULL,
+    created INTEGER NOT NULL,
+    CONSTRAINT sessions_users_FK FOREIGN KEY (user_id)
+        REFERENCES users(id) ON DELETE CASCADE
+);
+
+CREATE TABLE notes (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER NOT NULL,
+    text TEXT NOT NULL,
+    CONSTRAINT notes_users_FK FOREIGN KEY (user_id)
+        REFERENCES users(id) ON DELETE CASCADE
+);
