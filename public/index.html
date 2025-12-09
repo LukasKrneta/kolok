@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+  <body>
+    <h1>Simple API Demo</h1>
+
+    <h3>Login</h3>
+    <input id="u" placeholder="username" /><br />
+    <input id="p" placeholder="password" /><br />
+    <button onclick="login()">Login</button>
+
+    <script>
+      let AUTH = "";
+
+      function login() {
+        fetch("/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            username: document.getElementById("u").value,
+            password: document.getElementById("p").value,
+          }),
+        })
+          .then((r) => r.json())
+          .then((d) => {
+            AUTH = d.auth;
+            alert("Logged in, AUTH saved");
+          });
+      }
+    </script>
+  </body>
+</html>
